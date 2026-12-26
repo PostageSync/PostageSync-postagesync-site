@@ -5,27 +5,27 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PostageSync — Stop Letting Carriers Overcharge You</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --cream:#fbf5e6;--dark:#352C2D;--dark2:#352c2d;--surface:#2f2820;
-  --gold:#af9a70;--gold2:#86755a;--gold3:#5e5143;
-  --green:#7aad6b;--red:#c96b5a;--amber:#c9a84c;--purple:#9a86c4;
-  --text:#fbf5e6;--text2:#c4b49a;--text3:#86755a;
-  --border:#4a3d32;
+  --cream:#f3eee3;--dark:#0e0e10;--dark2:#0e0e10;--surface:#151517;
+  --gold:#d9c28f;--gold2:#7d776b;--gold3:#3a3a40;
+  --green:#7fb894;--red:#d27a6a;--amber:#d9b45c;--purple:#9a86c4;
+  --text:#f3eee3;--text2:#b4ada0;--text3:#7d776b;
+  --border:#2a2a2e;
 }
 html{scroll-behavior:smooth}
 body{background:var(--dark);color:var(--text);font-family:'Montserrat',sans-serif;line-height:1.6;overflow-x:hidden}
 
 /* ── Nav ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(39,34,25,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(21,21,23,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .nav-logo{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--text);letter-spacing:-0.3px}
 .nav-logo span{color:var(--gold)}
 .nav-links{display:flex;align-items:center;gap:2rem}
 .nav-links a{font-size:13px;color:var(--text2);text-decoration:none;letter-spacing:.3px;transition:color .2s}
 .nav-links a:hover{color:var(--gold)}
-.nav-cta{padding:.45rem 1.25rem;background:var(--gold);color:var(--dark);border-radius:4px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.5px;transition:opacity .2s}
+.nav-cta{color:var(--dark)!important;padding:.45rem 1.25rem;background:var(--gold);color:var(--dark);border-radius:4px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.5px;transition:opacity .2s}
 .nav-cta:hover{opacity:.85;color:var(--dark)}
 
 /* ── Buttons ── */
@@ -36,13 +36,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.85rem 2rem;display:
 
 /* ── Hero ── */
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:8rem 2rem 4rem}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1e1a17 0%,#272219 50%,#2a2018 100%)}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0e0e10 0%,#151517 50%,#2c2616 100%)}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.2}
-.hero-glow{position:absolute;top:20%;right:10%;width:600px;height:600px;background:radial-gradient(circle,rgba(175,154,112,.08) 0%,transparent 70%);pointer-events:none}
+.hero-glow{position:absolute;top:20%;right:10%;width:600px;height:600px;background:radial-gradient(circle,rgba(217,194,143,.08) 0%,transparent 70%);pointer-events:none}
 .hero-inner{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
 .hero-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
 .hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold)}
-.hero-title{font-family:'Playfair Display',serif;font-size:62px;line-height:1.08;font-weight:900;margin-bottom:1.5rem}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:69px;line-height:1.08;font-weight:700;margin-bottom:1.5rem}
 .hero-title em{font-style:italic;color:var(--gold)}
 .hero-desc{font-size:17px;color:var(--text2);line-height:1.7;margin-bottom:2rem;font-weight:300;max-width:480px}
 .hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
@@ -54,7 +54,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.85rem 2rem;display:
 .strip-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}
 .strip-plan{display:flex;align-items:center;gap:.75rem}
 .strip-name{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px}
-.strip-price{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text)}
+.strip-price{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700;color:var(--text)}
 .strip-period{font-size:12px;color:var(--text3)}
 .strip-divider{width:1px;height:32px;background:var(--border)}
 .strip-cta{padding:.45rem 1.5rem;background:var(--gold);color:var(--dark);border-radius:4px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.5px;transition:opacity .2s;white-space:nowrap}
@@ -62,36 +62,36 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.85rem 2rem;display:
 
 /* ── App preview ── */
 .app-preview{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
-.app-bar{background:#272219;padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.app-bar{background:#151517;padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
 .app-dot{width:8px;height:8px;border-radius:50%}
 .app-bar-title{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);margin-left:.5rem}
 .app-body{padding:1.25rem}
 .app-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1rem}
-.app-stat{background:#272219;border:1px solid var(--border);border-radius:6px;padding:.6rem;text-align:center}
+.app-stat{background:#151517;border:1px solid var(--border);border-radius:6px;padding:.6rem;text-align:center}
 .app-stat-val{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:500;line-height:1.2}
 .app-stat-label{font-size:9px;color:var(--text3);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
-.app-table-header{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.2fr;gap:.5rem;padding:.4rem .6rem;background:#272219;border-radius:4px;margin-bottom:.4rem}
+.app-table-header{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.2fr;gap:.5rem;padding:.4rem .6rem;background:#151517;border-radius:4px;margin-bottom:.4rem}
 .app-table-header span{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:.5px}
 .app-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.2fr;gap:.5rem;padding:.45rem .6rem;border-radius:4px;align-items:center}
 .app-row:nth-child(odd){background:rgba(255,255,255,.02)}
 .app-row span{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text2)}
 .pill{display:inline-block;padding:2px 7px;border-radius:3px;font-size:9px;font-weight:500}
-.pill-over{background:rgba(201,107,90,.15);color:#c96b5a}
-.pill-ok{background:rgba(122,173,107,.15);color:#7aad6b}
+.pill-over{background:rgba(210,122,106,.15);color:#d27a6a}
+.pill-ok{background:rgba(127,184,148,.15);color:#7fb894}
 .pill-missing{background:rgba(154,134,196,.15);color:#9a86c4}
-.pill-under{background:rgba(201,168,76,.15);color:#c9a84c}
+.pill-under{background:rgba(217,180,92,.15);color:#d9b45c}
 .carrier-tag{padding:1px 5px;border-radius:3px;font-size:9px;font-weight:500}
-.ct-ups{background:rgba(201,168,76,.15);color:#c9a84c}
+.ct-ups{background:rgba(217,180,92,.15);color:#d9b45c}
 .ct-fedex{background:rgba(154,134,196,.15);color:#9a86c4}
-.ct-dhl{background:rgba(232,201,107,.15);color:#e8c96b}
-.ct-usps{background:rgba(122,173,107,.15);color:#7aad6b}
+.ct-dhl{background:rgba(230,211,163,.15);color:#e6d3a3}
+.ct-usps{background:rgba(127,184,148,.15);color:#7fb894}
 
 /* ── Sections ── */
 section{padding:6rem 2rem}
 .container{max-width:1100px;margin:0 auto}
 .section-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem}
 .section-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold)}
-.section-title{font-family:'Playfair Display',serif;font-size:44px;line-height:1.12;font-weight:700;margin-bottom:1.25rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:49px;line-height:1.12;font-weight:700;margin-bottom:1.25rem}
 .section-desc{font-size:16px;color:var(--text2);line-height:1.75;max-width:600px;font-weight:300}
 .divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0}
 
@@ -99,7 +99,7 @@ section{padding:6rem 2rem}
 .problem{background:var(--dark2)}
 .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
 .problem-stat{border-left:3px solid var(--gold);padding-left:1.5rem;margin-bottom:1.5rem}
-.problem-stat-num{font-family:'Playfair Display',serif;font-size:52px;font-weight:900;color:var(--gold);line-height:1}
+.problem-stat-num{font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:700;color:var(--gold);line-height:1}
 .problem-stat-label{font-size:14px;color:var(--text2);margin-top:.25rem}
 .problem-point{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.25rem;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;margin-bottom:1rem}
 .problem-point-icon{font-size:20px;flex-shrink:0;margin-top:2px}
@@ -110,7 +110,7 @@ section{padding:6rem 2rem}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3.5rem;position:relative}
 .steps::before{content:'';position:absolute;top:32px;left:17%;right:17%;height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--border),transparent)}
 .step{text-align:center;position:relative}
-.step-num{width:64px;height:64px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold);position:relative;z-index:1}
+.step-num{width:64px;height:64px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;color:var(--gold);position:relative;z-index:1}
 .step-title{font-size:16px;font-weight:700;margin-bottom:.5rem}
 .step-desc{font-size:13px;color:var(--text2);line-height:1.65}
 
@@ -119,35 +119,35 @@ section{padding:6rem 2rem}
 .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
 .feature-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:border-color .2s}
 .feature-card:hover{border-color:var(--gold3)}
-.feature-icon{width:40px;height:40px;border-radius:8px;background:rgba(175,154,112,.1);border:1px solid rgba(175,154,112,.2);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:1rem}
+.feature-icon{width:40px;height:40px;border-radius:8px;background:rgba(217,194,143,.1);border:1px solid rgba(217,194,143,.2);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:1rem}
 .feature-title{font-size:15px;font-weight:700;margin-bottom:.5rem}
 .feature-desc{font-size:13px;color:var(--text2);line-height:1.65}
-.feature-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:3px;background:rgba(175,154,112,.1);color:var(--gold);border:1px solid rgba(175,154,112,.2);margin-top:.6rem;font-family:'IBM Plex Mono',monospace}
+.feature-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:3px;background:rgba(217,194,143,.1);color:var(--gold);border:1px solid rgba(217,194,143,.2);margin-top:.6rem;font-family:'IBM Plex Mono',monospace}
 
 /* ── Screenshots ── */
 .screenshot-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.screen-bar{background:#272219;padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.screen-bar{background:#151517;padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
 .screen-content{padding:1.5rem}
-.dispute-preview{background:#1e1a17;border:1px solid var(--border);border-radius:8px;padding:1.25rem;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text2);line-height:1.8;white-space:pre-wrap}
+.dispute-preview{background:#0e0e10;border:1px solid var(--border);border-radius:8px;padding:1.25rem;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text2);line-height:1.8;white-space:pre-wrap}
 .dispute-highlight{color:var(--gold)}
 
 /* ── Scorecard preview ── */
 .sc-preview-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
-.sc-preview-card{background:#1e1a17;border:1px solid var(--border);border-radius:6px;padding:.75rem}
+.sc-preview-card{background:#0e0e10;border:1px solid var(--border);border-radius:6px;padding:.75rem}
 .sc-preview-carrier{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
 .sc-preview-badge{font-size:9px;padding:2px 7px;border-radius:3px;font-family:'IBM Plex Mono',monospace}
 .sc-preview-acc{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:500;margin-bottom:.25rem}
-.sc-preview-bar{height:3px;background:#38302a;border-radius:2px;overflow:hidden;margin-bottom:.35rem}
+.sc-preview-bar{height:3px;background:#222226;border-radius:2px;overflow:hidden;margin-bottom:.35rem}
 .sc-preview-fill{height:100%;border-radius:2px}
 .sc-preview-detail{font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace}
 
 /* ── Pricing ── */
 .pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:760px;margin:3rem auto 0}
 .pricing-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem;position:relative}
-.pricing-card.featured{border-color:var(--gold);background:linear-gradient(135deg,var(--surface) 0%,rgba(175,154,112,.05) 100%)}
+.pricing-card.featured{border-color:var(--gold);background:linear-gradient(135deg,var(--surface) 0%,rgba(217,194,143,.05) 100%)}
 .pricing-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--dark);font-size:11px;font-weight:700;padding:3px 16px;border-radius:20px;white-space:nowrap;letter-spacing:.5px}
 .pricing-tier{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem}
-.pricing-price{font-family:'Playfair Display',serif;font-size:56px;font-weight:900;color:var(--text);line-height:1}
+.pricing-price{font-family:'Cormorant Garamond',serif;font-size:63px;font-weight:700;color:var(--text);line-height:1}
 .pricing-period{font-size:13px;color:var(--text3);font-weight:300;margin-top:.25rem;margin-bottom:1.5rem}
 .pricing-divider{height:1px;background:var(--border);margin-bottom:1.5rem}
 .pricing-feature{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.75rem;font-size:13px;color:var(--text2)}
@@ -160,7 +160,7 @@ section{padding:6rem 2rem}
 
 /* ── Testimonial ── */
 .testimonial-section{background:var(--dark2);text-align:center}
-.testimonial-quote{font-family:'Playfair Display',serif;font-size:28px;font-style:italic;line-height:1.5;max-width:700px;margin:0 auto 2rem;color:var(--text)}
+.testimonial-quote{font-family:'Cormorant Garamond',serif;font-size:31px;font-style:italic;line-height:1.5;max-width:700px;margin:0 auto 2rem;color:var(--text)}
 .testimonial-author{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text3);letter-spacing:1px}
 
 /* ── FAQ ── */
@@ -171,13 +171,13 @@ section{padding:6rem 2rem}
 .faq-a{font-size:13px;color:var(--text2);line-height:1.7}
 
 /* ── CTA banner ── */
-.cta-banner{background:linear-gradient(135deg,var(--surface) 0%,#2a2318 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;padding:5rem 2rem}
-.cta-banner h2{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;margin-bottom:1rem}
+.cta-banner{background:linear-gradient(135deg,var(--surface) 0%,#2c2616 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;padding:5rem 2rem}
+.cta-banner h2{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:700;margin-bottom:1rem}
 .cta-banner h2 em{color:var(--gold);font-style:italic}
 .cta-banner p{font-size:16px;color:var(--text2);margin-bottom:2.5rem;font-weight:300}
 
 /* ── Footer ── */
-footer{background:#1e1a17;padding:2rem;text-align:center;border-top:1px solid var(--border)}
+footer{background:#0e0e10;padding:2rem;text-align:center;border-top:1px solid var(--border)}
 footer p{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:.5px}
 
 /* ── Animations ── */
@@ -231,17 +231,17 @@ footer p{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)
     <!-- App preview -->
     <div class="app-preview fade-up delay-2">
       <div class="app-bar">
-        <div class="app-dot" style="background:#c96b5a"></div>
-        <div class="app-dot" style="background:#c9a84c"></div>
-        <div class="app-dot" style="background:#7aad6b"></div>
+        <div class="app-dot" style="background:#d27a6a"></div>
+        <div class="app-dot" style="background:#d9b45c"></div>
+        <div class="app-dot" style="background:#7fb894"></div>
         <span class="app-bar-title">PostageSync — reconciliation results</span>
       </div>
       <div class="app-body">
         <div class="app-stats">
-          <div class="app-stat"><div class="app-stat-val" style="color:#af9a70">312</div><div class="app-stat-label">Checked</div></div>
-          <div class="app-stat"><div class="app-stat-val" style="color:#7aad6b">289</div><div class="app-stat-label">Match OK</div></div>
-          <div class="app-stat"><div class="app-stat-val" style="color:#c96b5a">18</div><div class="app-stat-label">Overcharge</div></div>
-          <div class="app-stat"><div class="app-stat-val" style="color:#c96b5a">$284</div><div class="app-stat-label">Variance</div></div>
+          <div class="app-stat"><div class="app-stat-val" style="color:#d9c28f">312</div><div class="app-stat-label">Checked</div></div>
+          <div class="app-stat"><div class="app-stat-val" style="color:#7fb894">289</div><div class="app-stat-label">Match OK</div></div>
+          <div class="app-stat"><div class="app-stat-val" style="color:#d27a6a">18</div><div class="app-stat-label">Overcharge</div></div>
+          <div class="app-stat"><div class="app-stat-val" style="color:#d27a6a">$284</div><div class="app-stat-label">Variance</div></div>
         </div>
         <div class="app-table-header">
           <span>TRACKING #</span><span>CARRIER</span><span>BILLED</span><span>QUOTED</span><span>STATUS</span>
@@ -470,9 +470,9 @@ footer p{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)
       <!-- Results table -->
       <div class="screenshot-wrap">
         <div class="screen-bar">
-          <div class="app-dot" style="background:#c96b5a"></div>
-          <div class="app-dot" style="background:#c9a84c"></div>
-          <div class="app-dot" style="background:#7aad6b"></div>
+          <div class="app-dot" style="background:#d27a6a"></div>
+          <div class="app-dot" style="background:#d9b45c"></div>
+          <div class="app-dot" style="background:#7fb894"></div>
           <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);margin-left:.5rem">Reconciliation results</span>
         </div>
         <div class="screen-content">
@@ -485,13 +485,13 @@ footer p{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)
             <span>TRACKING #</span><span>CARRIER</span><span>BILLED</span><span>QUOTED</span><span>VARIANCE</span><span>STATUS</span>
           </div>
           <div class="app-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr">
-            <span style="font-size:9px">1Z999AA10123456784</span><span><span class="carrier-tag ct-ups">UPS</span></span><span>$14.82</span><span>$12.50</span><span style="color:#c96b5a">+$2.32</span><span><span class="pill pill-over">Overcharge</span></span>
+            <span style="font-size:9px">1Z999AA10123456784</span><span><span class="carrier-tag ct-ups">UPS</span></span><span>$14.82</span><span>$12.50</span><span style="color:#d27a6a">+$2.32</span><span><span class="pill pill-over">Overcharge</span></span>
           </div>
           <div class="app-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr">
             <span style="font-size:9px">794644792798</span><span><span class="carrier-tag ct-fedex">FedEx</span></span><span>$8.45</span><span>$8.45</span><span style="color:var(--text3)">$0.00</span><span><span class="pill pill-ok">Match OK</span></span>
           </div>
           <div class="app-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr">
-            <span style="font-size:9px">1234567890</span><span><span class="carrier-tag ct-ups">UPS</span></span><span>$22.10</span><span>$18.75</span><span style="color:#c96b5a">+$3.35</span><span><span class="pill pill-over">Overcharge</span></span>
+            <span style="font-size:9px">1234567890</span><span><span class="carrier-tag ct-ups">UPS</span></span><span>$22.10</span><span>$18.75</span><span style="color:#d27a6a">+$3.35</span><span><span class="pill pill-over">Overcharge</span></span>
           </div>
           <div class="app-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr">
             <span style="font-size:9px">9400111899223397</span><span><span class="carrier-tag ct-usps">USPS</span></span><span>$6.20</span><span>—</span><span style="color:var(--text3)">—</span><span><span class="pill pill-missing">Adjustment</span></span>
@@ -502,9 +502,9 @@ footer p{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3)
       <!-- Dispute letter -->
       <div class="screenshot-wrap">
         <div class="screen-bar">
-          <div class="app-dot" style="background:#c96b5a"></div>
-          <div class="app-dot" style="background:#c9a84c"></div>
-          <div class="app-dot" style="background:#7aad6b"></div>
+          <div class="app-dot" style="background:#d27a6a"></div>
+          <div class="app-dot" style="background:#d9b45c"></div>
+          <div class="app-dot" style="background:#7fb894"></div>
           <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);margin-left:.5rem">Dispute letter — UPS</span>
         </div>
         <div class="screen-content">
@@ -524,11 +524,11 @@ billed above our contracted rate:
 
   • <span class="dispute-highlight">1Z999AA10123456784</span>
     Billed: $14.82 | Quoted: $12.50
-    Difference: <span style="color:#c96b5a">$2.32</span>
+    Difference: <span style="color:#d27a6a">$2.32</span>
 
   • <span class="dispute-highlight">1234567890</span>
     Billed: $22.10 | Quoted: $18.75
-    Difference: <span style="color:#c96b5a">$3.35</span>
+    Difference: <span style="color:#d27a6a">$3.35</span>
 
 Total disputed: <span class="dispute-highlight">$5.67</span></div>
         </div>
@@ -540,47 +540,47 @@ Total disputed: <span class="dispute-highlight">$5.67</span></div>
       <!-- Carrier scorecards -->
       <div class="screenshot-wrap">
         <div class="screen-bar">
-          <div class="app-dot" style="background:#c96b5a"></div>
-          <div class="app-dot" style="background:#c9a84c"></div>
-          <div class="app-dot" style="background:#7aad6b"></div>
+          <div class="app-dot" style="background:#d27a6a"></div>
+          <div class="app-dot" style="background:#d9b45c"></div>
+          <div class="app-dot" style="background:#7fb894"></div>
           <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);margin-left:.5rem">Carrier scorecards</span>
         </div>
         <div class="screen-content">
           <div class="sc-preview-grid">
             <div class="sc-preview-card">
               <div class="sc-preview-carrier">
-                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#c9a84c">UPS</span>
-                <span class="sc-preview-badge" style="background:rgba(122,173,107,.15);color:#7aad6b">Excellent</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#d9b45c">UPS</span>
+                <span class="sc-preview-badge" style="background:rgba(127,184,148,.15);color:#7fb894">Excellent</span>
               </div>
-              <div class="sc-preview-acc" style="color:#7aad6b">94.2%</div>
-              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:94%;background:#7aad6b"></div></div>
+              <div class="sc-preview-acc" style="color:#7fb894">94.2%</div>
+              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:94%;background:#7fb894"></div></div>
               <div class="sc-preview-detail">312 shipments · 18 overcharges</div>
             </div>
             <div class="sc-preview-card">
               <div class="sc-preview-carrier">
                 <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#9a86c4">FedEx</span>
-                <span class="sc-preview-badge" style="background:rgba(201,168,76,.15);color:#c9a84c">Good</span>
+                <span class="sc-preview-badge" style="background:rgba(217,180,92,.15);color:#d9b45c">Good</span>
               </div>
-              <div class="sc-preview-acc" style="color:#c9a84c">87.5%</div>
-              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:87%;background:#c9a84c"></div></div>
+              <div class="sc-preview-acc" style="color:#d9b45c">87.5%</div>
+              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:87%;background:#d9b45c"></div></div>
               <div class="sc-preview-detail">198 shipments · 24 overcharges</div>
             </div>
             <div class="sc-preview-card">
               <div class="sc-preview-carrier">
-                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#e8c96b">DHL</span>
-                <span class="sc-preview-badge" style="background:rgba(201,107,90,.15);color:#c96b5a">Fair</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#e6d3a3">DHL</span>
+                <span class="sc-preview-badge" style="background:rgba(210,122,106,.15);color:#d27a6a">Fair</span>
               </div>
-              <div class="sc-preview-acc" style="color:#c96b5a">78.3%</div>
-              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:78%;background:#c96b5a"></div></div>
+              <div class="sc-preview-acc" style="color:#d27a6a">78.3%</div>
+              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:78%;background:#d27a6a"></div></div>
               <div class="sc-preview-detail">84 shipments · 18 overcharges</div>
             </div>
             <div class="sc-preview-card">
               <div class="sc-preview-carrier">
-                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#7aad6b">USPS</span>
-                <span class="sc-preview-badge" style="background:rgba(122,173,107,.15);color:#7aad6b">Excellent</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#7fb894">USPS</span>
+                <span class="sc-preview-badge" style="background:rgba(127,184,148,.15);color:#7fb894">Excellent</span>
               </div>
-              <div class="sc-preview-acc" style="color:#7aad6b">98.1%</div>
-              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:98%;background:#7aad6b"></div></div>
+              <div class="sc-preview-acc" style="color:#7fb894">98.1%</div>
+              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:98%;background:#7fb894"></div></div>
               <div class="sc-preview-detail">253 shipments · 5 overcharges</div>
             </div>
           </div>
@@ -590,24 +590,24 @@ Total disputed: <span class="dispute-highlight">$5.67</span></div>
       <!-- Spend dashboard -->
       <div class="screenshot-wrap">
         <div class="screen-bar">
-          <div class="app-dot" style="background:#c96b5a"></div>
-          <div class="app-dot" style="background:#c9a84c"></div>
-          <div class="app-dot" style="background:#7aad6b"></div>
+          <div class="app-dot" style="background:#d27a6a"></div>
+          <div class="app-dot" style="background:#d9b45c"></div>
+          <div class="app-dot" style="background:#7fb894"></div>
           <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);margin-left:.5rem">Spend dashboard — last 12 months</span>
         </div>
         <div class="screen-content">
           <!-- Mini stat cards -->
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem">
-            <div style="background:#1e1a17;border:1px solid var(--border);border-radius:6px;padding:.5rem;text-align:center">
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#af9a70">24</div>
+            <div style="background:#0e0e10;border:1px solid var(--border);border-radius:6px;padding:.5rem;text-align:center">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#d9c28f">24</div>
               <div style="font-size:9px;color:var(--text3)">TOTAL RUNS</div>
             </div>
-            <div style="background:#1e1a17;border:1px solid var(--border);border-radius:6px;padding:.5rem;text-align:center">
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#7aad6b">91.4%</div>
+            <div style="background:#0e0e10;border:1px solid var(--border);border-radius:6px;padding:.5rem;text-align:center">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#7fb894">91.4%</div>
               <div style="font-size:9px;color:var(--text3)">MATCH RATE</div>
             </div>
-            <div style="background:#1e1a17;border:1px solid var(--border);border-radius:6px;padding:.5rem;text-align:center">
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#7aad6b">$842</div>
+            <div style="background:#0e0e10;border:1px solid var(--border);border-radius:6px;padding:.5rem;text-align:center">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#7fb894">$842</div>
               <div style="font-size:9px;color:var(--text3)">RECOVERED</div>
             </div>
           </div>
@@ -645,14 +645,14 @@ Total disputed: <span class="dispute-highlight">$5.67</span></div>
             </div>
             <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%">
               <div style="flex:1;display:flex;align-items:flex-end;width:100%">
-                <div style="width:100%;background:#af9a70;border-radius:2px 2px 0 0;height:90%"></div>
+                <div style="width:100%;background:#d9c28f;border-radius:2px 2px 0 0;height:90%"></div>
               </div>
               <span style="font-size:8px;color:var(--gold)">Jun</span>
             </div>
           </div>
           <div style="display:flex;gap:1rem">
             <span style="font-size:10px;color:var(--text3);display:flex;align-items:center;gap:4px"><span style="width:10px;height:8px;background:#3b82f6;border-radius:1px;display:inline-block"></span>Billed</span>
-            <span style="font-size:10px;color:var(--text3);display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:#c9a84c;display:inline-block"></span>Quoted</span>
+            <span style="font-size:10px;color:var(--text3);display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:#d9b45c;display:inline-block"></span>Quoted</span>
           </div>
         </div>
       </div>
