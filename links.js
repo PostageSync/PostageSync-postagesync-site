@@ -1,6 +1,5 @@
-// Paste your Stripe links here. Leave a value empty to fall back to an email link.
 window.PS_LINKS = {
-  basic:  '',  // Stripe Payment Link for Basic, $19 per month
-  pro:    '',  // Stripe Payment Link for Pro, $49 per month
-  portal: ''   // Stripe customer portal link (shows "Manage subscription")
+  basic:  'https://buy.stripe.com/6oU9AN4nodgz6c0goG1sQ00',
+  pro:    'https://buy.stripe.com/3cIaERaLMb8rasgdcu1sQ01',
+  portal: 'https://billing.stripe.com/p/login/6oU9AN4nodgz6c0goG1sQ00'
 };
