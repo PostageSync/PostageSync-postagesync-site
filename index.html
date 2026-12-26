@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PostageSync — Stop Letting Carriers Overcharge You</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Montserrat:wght@300;400;500;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#fbf5e6;--dark:#352C2D;--dark2:#352c2d;--surface:#2f2820;
+  --gold:#af9a70;--gold2:#86755a;--gold3:#5e5143;
+  --green:#7aad6b;--red:#c96b5a;--amber:#c9a84c;--purple:#9a86c4;
+  --text:#fbf5e6;--text2:#c4b49a;--text3:#86755a;
+  --border:#4a3d32;
+}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font-family:'Montserrat',sans-serif;line-height:1.6;overflow-x:hidden}
+
+/* ── Nav ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(39,34,25,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--text);letter-spacing:-0.3px}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;letter-spacing:.3px;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{padding:.45rem 1.25rem;background:var(--gold);color:var(--dark);border-radius:4px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.5px;transition:opacity .2s}
+.nav-cta:hover{opacity:.85;color:var(--dark)}
+
+/* ── Buttons ── */
+.btn-primary{padding:.75rem 2rem;background:var(--gold);color:var(--dark);border-radius:4px;font-size:14px;font-weight:700;text-decoration:none;letter-spacing:.5px;transition:all .2s;display:inline-block}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+.btn-secondary{padding:.75rem 2rem;border:1px solid var(--border);color:var(--text2);border-radius:4px;font-size:14px;text-decoration:none;letter-spacing:.3px;transition:all .2s;display:inline-block}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ── Hero ── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:8rem 2rem 4rem}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1e1a17 0%,#272219 50%,#2a2018 100%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.2}
+.hero-glow{position:absolute;top:20%;right:10%;width:600px;height:600px;background:radial-gradient(circle,rgba(175,154,112,.08) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.hero-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold)}
+.hero-title{font-family:'Playfair Display',serif;font-size:62px;line-height:1.08;font-weight:900;margin-bottom:1.5rem}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-desc{font-size:17px;color:var(--text2);line-height:1.7;margin-bottom:2rem;font-weight:300;max-width:480px}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-trust{margin-top:2rem;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3);display:flex;align-items:center;gap:1rem}
+.hero-trust::before{content:'';flex:none;width:20px;height:1px;background:var(--text3)}
+
+/* ── Pricing strip (top) ── */
+.pricing-strip{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 2rem}
+.strip-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}
+.strip-plan{display:flex;align-items:center;gap:.75rem}
+.strip-name{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px}
+.strip-price{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text)}
+.strip-period{font-size:12px;color:var(--text3)}
+.strip-divider{width:1px;height:32px;background:var(--border)}
+.strip-cta{padding:.45rem 1.5rem;background:var(--gold);color:var(--dark);border-radius:4px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.5px;transition:opacity .2s;white-space:nowrap}
+.strip-cta:hover{opacity:.85;color:var(--dark)}
+
+/* ── App preview ── */
+.app-preview{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.app-bar{background:#272219;padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.app-dot{width:8px;height:8px;border-radius:50%}
+.app-bar-title{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);margin-left:.5rem}
+.app-body{padding:1.25rem}
+.app-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1rem}
+.app-stat{background:#272219;border:1px solid var(--border);border-radius:6px;padding:.6rem;text-align:center}
+.app-stat-val{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:500;line-height:1.2}
+.app-stat-label{font-size:9px;color:var(--text3);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.app-table-header{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.2fr;gap:.5rem;padding:.4rem .6rem;background:#272219;border-radius:4px;margin-bottom:.4rem}
+.app-table-header span{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:.5px}
+.app-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.2fr;gap:.5rem;padding:.45rem .6rem;border-radius:4px;align-items:center}
+.app-row:nth-child(odd){background:rgba(255,255,255,.02)}
+.app-row span{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text2)}
+.pill{display:inline-block;padding:2px 7px;border-radius:3px;font-size:9px;font-weight:500}
+.pill-over{background:rgba(201,107,90,.15);color:#c96b5a}
+.pill-ok{background:rgba(122,173,107,.15);color:#7aad6b}
+.pill-missing{background:rgba(154,134,196,.15);color:#9a86c4}
+.pill-under{background:rgba(201,168,76,.15);color:#c9a84c}
+.carrier-tag{padding:1px 5px;border-radius:3px;font-size:9px;font-weight:500}
+.ct-ups{background:rgba(201,168,76,.15);color:#c9a84c}
+.ct-fedex{background:rgba(154,134,196,.15);color:#9a86c4}
+.ct-dhl{background:rgba(232,201,107,.15);color:#e8c96b}
+.ct-usps{background:rgba(122,173,107,.15);color:#7aad6b}
+
+/* ── Sections ── */
+section{padding:6rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem}
+.section-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold)}
+.section-title{font-family:'Playfair Display',serif;font-size:44px;line-height:1.12;font-weight:700;margin-bottom:1.25rem}
+.section-desc{font-size:16px;color:var(--text2);line-height:1.75;max-width:600px;font-weight:300}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0}
+
+/* ── Problem ── */
+.problem{background:var(--dark2)}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+.problem-stat{border-left:3px solid var(--gold);padding-left:1.5rem;margin-bottom:1.5rem}
+.problem-stat-num{font-family:'Playfair Display',serif;font-size:52px;font-weight:900;color:var(--gold);line-height:1}
+.problem-stat-label{font-size:14px;color:var(--text2);margin-top:.25rem}
+.problem-point{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.25rem;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;margin-bottom:1rem}
+.problem-point-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.problem-point-title{font-size:14px;font-weight:700;margin-bottom:.25rem}
+.problem-point-desc{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* ── How it works ── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3.5rem;position:relative}
+.steps::before{content:'';position:absolute;top:32px;left:17%;right:17%;height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--border),transparent)}
+.step{text-align:center;position:relative}
+.step-num{width:64px;height:64px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold);position:relative;z-index:1}
+.step-title{font-size:16px;font-weight:700;margin-bottom:.5rem}
+.step-desc{font-size:13px;color:var(--text2);line-height:1.65}
+
+/* ── Features ── */
+.features-bg{background:var(--dark2)}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:border-color .2s}
+.feature-card:hover{border-color:var(--gold3)}
+.feature-icon{width:40px;height:40px;border-radius:8px;background:rgba(175,154,112,.1);border:1px solid rgba(175,154,112,.2);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:1rem}
+.feature-title{font-size:15px;font-weight:700;margin-bottom:.5rem}
+.feature-desc{font-size:13px;color:var(--text2);line-height:1.65}
+.feature-badge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:3px;background:rgba(175,154,112,.1);color:var(--gold);border:1px solid rgba(175,154,112,.2);margin-top:.6rem;font-family:'IBM Plex Mono',monospace}
+
+/* ── Screenshots ── */
+.screenshot-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.screen-bar{background:#272219;padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.screen-content{padding:1.5rem}
+.dispute-preview{background:#1e1a17;border:1px solid var(--border);border-radius:8px;padding:1.25rem;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text2);line-height:1.8;white-space:pre-wrap}
+.dispute-highlight{color:var(--gold)}
+
+/* ── Scorecard preview ── */
+.sc-preview-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.sc-preview-card{background:#1e1a17;border:1px solid var(--border);border-radius:6px;padding:.75rem}
+.sc-preview-carrier{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.sc-preview-badge{font-size:9px;padding:2px 7px;border-radius:3px;font-family:'IBM Plex Mono',monospace}
+.sc-preview-acc{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:500;margin-bottom:.25rem}
+.sc-preview-bar{height:3px;background:#38302a;border-radius:2px;overflow:hidden;margin-bottom:.35rem}
+.sc-preview-fill{height:100%;border-radius:2px}
+.sc-preview-detail{font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace}
+
+/* ── Pricing ── */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:760px;margin:3rem auto 0}
+.pricing-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem;position:relative}
+.pricing-card.featured{border-color:var(--gold);background:linear-gradient(135deg,var(--surface) 0%,rgba(175,154,112,.05) 100%)}
+.pricing-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--dark);font-size:11px;font-weight:700;padding:3px 16px;border-radius:20px;white-space:nowrap;letter-spacing:.5px}
+.pricing-tier{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:.5rem}
+.pricing-price{font-family:'Playfair Display',serif;font-size:56px;font-weight:900;color:var(--text);line-height:1}
+.pricing-period{font-size:13px;color:var(--text3);font-weight:300;margin-top:.25rem;margin-bottom:1.5rem}
+.pricing-divider{height:1px;background:var(--border);margin-bottom:1.5rem}
+.pricing-feature{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.75rem;font-size:13px;color:var(--text2)}
+.pf-check{color:var(--green);flex-shrink:0}
+.pf-x{color:var(--text3);flex-shrink:0}
+.pricing-cta{display:block;width:100%;padding:.75rem;border-radius:6px;font-size:14px;font-weight:700;text-align:center;text-decoration:none;margin-top:1.5rem;letter-spacing:.5px;transition:all .2s;cursor:pointer;border:1px solid var(--border);font-family:'Montserrat',sans-serif;color:var(--text2)}
+.pricing-cta:hover{border-color:var(--gold);color:var(--gold)}
+.pricing-cta-primary{background:var(--gold);color:var(--dark)!important;border-color:var(--gold)!important}
+.pricing-cta-primary:hover{opacity:.85}
+
+/* ── Testimonial ── */
+.testimonial-section{background:var(--dark2);text-align:center}
+.testimonial-quote{font-family:'Playfair Display',serif;font-size:28px;font-style:italic;line-height:1.5;max-width:700px;margin:0 auto 2rem;color:var(--text)}
+.testimonial-author{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text3);letter-spacing:1px}
+
+/* ── FAQ ── */
+.faq{background:var(--dark2)}
+.faq-grid{max-width:760px;margin:3rem auto 0}
+.faq-item{border-bottom:1px solid var(--border);padding:1.5rem 0}
+.faq-q{font-size:15px;font-weight:700;margin-bottom:.6rem}
+.faq-a{font-size:13px;color:var(--text2);line-height:1.7}
+
+/* ── CTA banner ── */
+.cta-banner{background:linear-gradient(135deg,var(--surface) 0%,#2a2318 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;padding:5rem 2rem}
+.cta-banner h2{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;margin-bottom:1rem}
+.cta-banner h2 em{color:var(--gold);font-style:italic}
+.cta-banner p{font-size:16px;color:var(--text2);margin-bottom:2.5rem;font-weight:300}
+
+/* ── Footer ── */
+footer{background:#1e1a17;padding:2rem;text-align:center;border-top:1px solid var(--border)}
+footer p{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:.5px}
+
+/* ── Animations ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .7s ease both}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
+
+@media(max-width:768px){
+  .hero-inner,.problem-grid{grid-template-columns:1fr}
+  .hero-title{font-size:42px}
+  .section-title{font-size:32px}
+  .steps,.features-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .strip-inner{gap:1rem}
+  nav .nav-links{display:none}
+}
+</style>
+<script src="/links.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <img src="/assets/logo.png" alt="PostageSync" style="height:32px;display:block">
+  <div class="nav-links">
+    <a href="#how-it-works">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="/pricing/" data-plan="basic" class="nav-cta">Get started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow fade-up">Built for private mail centers</div>
+      <h1 class="hero-title fade-up delay-1">Stop letting carriers <em>overcharge</em> you.</h1>
+      <p class="hero-desc fade-up delay-2">PostageSync automatically reconciles your UPS, FedEx, DHL, and USPS invoices against your PostalMate or ShipRite quotes — catching every billing error in minutes, not hours.</p>
+      <div class="hero-actions fade-up delay-3">
+        <a href="/pricing/" data-plan="basic" class="btn-primary">Start reconciling →</a>
+        <a href="#how-it-works" class="btn-secondary">See how it works</a>
+      </div>
+      <div class="hero-trust fade-up delay-4">Built by Ship Utah Consulting — trusted by PMC owners nationwide</div>
+    </div>
+
+    <!-- App preview -->
+    <div class="app-preview fade-up delay-2">
+      <div class="app-bar">
+        <div class="app-dot" style="background:#c96b5a"></div>
+        <div class="app-dot" style="background:#c9a84c"></div>
+        <div class="app-dot" style="background:#7aad6b"></div>
+        <span class="app-bar-title">PostageSync — reconciliation results</span>
+      </div>
+      <div class="app-body">
+        <div class="app-stats">
+          <div class="app-stat"><div class="app-stat-val" style="color:#af9a70">312</div><div class="app-stat-label">Checked</div></div>
+          <div class="app-stat"><div class="app-stat-val" style="color:#7aad6b">289</div><div class="app-stat-label">Match OK</div></div>
+          <div class="app-stat"><div class="app-stat-val" style="color:#c96b5a">18</div><div class="app-stat-label">Overcharge</div></div>
+          <div class="app-stat"><div class="app-stat-val" style="color:#c96b5a">$284</div><div class="app-stat-label">Variance</div></div>
+        </div>
+        <div class="app-table-header">
+          <span>TRACKING #</span><span>CARRIER</span><span>BILLED</span><span>QUOTED</span><span>STATUS</span>
+        </div>
+        <div class="app-row">
+          <span style="font-size:9px">1Z999AA10123456784</span>
+          <span><span class="carrier-tag ct-ups">UPS</span></span>
+          <span>$14.82</span><span>$12.50</span>
+          <span><span class="pill pill-over">Overcharge</span></span>
+        </div>
+        <div class="app-row">
+          <span style="font-size:9px">794644792798</span>
+          <span><span class="carrier-tag ct-fedex">FedEx</span></span>
+          <span>$8.45</span><span>$8.45</span>
+          <span><span class="pill pill-ok">Match OK</span></span>
+        </div>
+        <div class="app-row">
+          <span style="font-size:9px">1234567890</span>
+          <span><span class="carrier-tag ct-dhl">DHL</span></span>
+          <span>$22.10</span><span>$18.75</span>
+          <span><span class="pill pill-under">Undercharge</span></span>
+        </div>
+        <div class="app-row">
+          <span style="font-size:9px">9400111899223397614953</span>
+          <span><span class="carrier-tag ct-usps">USPS</span></span>
+          <span>$6.20</span><span>—</span>
+          <span><span class="pill pill-missing">Adjustment</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING STRIP (TOP) -->
+<div class="pricing-strip">
+  <div class="strip-inner">
+    <div class="strip-plan">
+      <div>
+        <div class="strip-name">Basic</div>
+        <div style="display:flex;align-items:baseline;gap:.35rem">
+          <span class="strip-price">$19</span>
+          <span class="strip-period">/mo</span>
+        </div>
+      </div>
+    </div>
+    <div class="strip-divider"></div>
+    <div class="strip-plan">
+      <div>
+        <div class="strip-name" style="color:var(--gold)">Pro</div>
+        <div style="display:flex;align-items:baseline;gap:.35rem">
+          <span class="strip-price" style="color:var(--gold)">$49</span>
+          <span class="strip-period">/mo · all future updates included</span>
+        </div>
+      </div>
+    </div>
+    <div class="strip-divider"></div>
+    <a href="/pricing/" class="strip-cta">Choose your plan →</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="section-eyebrow">The problem</div>
+    <h2 class="section-title">Carriers overbill.<br>Most owners never notice.</h2>
+    <div class="problem-grid">
+      <div>
+        <div class="problem-stat">
+          <div class="problem-stat-num">Up to 15%</div>
+          <div class="problem-stat-label">Of shipments on a typical carrier invoice contain billing discrepancies — small enough to miss, massive when added up</div>
+        </div>
+        <div class="problem-stat">
+          <div class="problem-stat-num">200–500</div>
+          <div class="problem-stat-label">Packages a typical PMC ships per month — hundreds of opportunities for billing errors</div>
+        </div>
+        <div class="problem-stat">
+          <div class="problem-stat-num">$0</div>
+          <div class="problem-stat-label">What most store owners recover — because reconciling manually is too time-consuming</div>
+        </div>
+      </div>
+      <div>
+        <div class="problem-point">
+          <div class="problem-point-icon">📋</div>
+          <div>
+            <div class="problem-point-title">Carriers change their invoice formats constantly</div>
+            <div class="problem-point-desc">Column names shift. New surcharges appear. The same shipment can show up on multiple line items. Manual reconciliation is a moving target.</div>
+          </div>
+        </div>
+        <div class="problem-point">
+          <div class="problem-point-icon">⏱</div>
+          <div>
+            <div class="problem-point-title">Reconciling manually takes hours</div>
+            <div class="problem-point-desc">Matching tracking numbers across two spreadsheets, carrier by carrier — most store owners simply don't have time. So it doesn't get done.</div>
+          </div>
+        </div>
+        <div class="problem-point">
+          <div class="problem-point-icon">📬</div>
+          <div>
+            <div class="problem-point-title">Dispute letters are intimidating to write</div>
+            <div class="problem-point-desc">Even when owners find errors, most don't know how to dispute them. Money gets left on the table every single month.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" style="background:var(--dark)">
+  <div class="container">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">From invoice to dispute letter<br>in under five minutes.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Upload your files</div>
+        <div class="step-desc">Upload your carrier invoice (UPS, FedEx, DHL, or USPS) and your PostalMate or ShipRite export. PostageSync reads both automatically — no manual data entry.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Map your columns once</div>
+        <div class="step-desc">Tell PostageSync which column is the tracking number and which is the charge. It saves your settings permanently — so every future run is fully automatic.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Get results instantly</div>
+        <div class="step-desc">Every overcharge, undercharge, and missing shipment is flagged. Generate a dispute letter, export to CSV or PDF, and track your credits through to resolution.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section class="features-bg" id="features">
+  <div class="container">
+    <div class="section-eyebrow">Features</div>
+    <h2 class="section-title">Everything you need to<br>protect your margins.</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⇄</div>
+        <div class="feature-title">All 4 carriers in one run</div>
+        <div class="feature-desc">Reconcile UPS, FedEx, DHL, and USPS invoices simultaneously against your shipping software quotes. One upload, complete picture.</div>
+        <span class="feature-badge">Pro</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗂</div>
+        <div class="feature-title">Smart column mapping</div>
+        <div class="feature-desc">Carriers change their column names often. PostageSync lets you map columns once and saves them — and alerts you when invoice formats change.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚑</div>
+        <div class="feature-title">One-click dispute letters</div>
+        <div class="feature-desc">Select overcharged shipments and generate a professional, ready-to-send dispute letter for each carrier. No writing, no formatting — just send.</div>
+        <span class="feature-badge">Pro</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <div class="feature-title">Dispute tracker + credit logging</div>
+        <div class="feature-desc">Track every dispute from filed to resolved. Log credits actually received and see your running total of money recovered through PostageSync.</div>
+        <span class="feature-badge">Pro</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Spend dashboard + charts</div>
+        <div class="feature-desc">Monthly shipping spend vs. quoted bar chart and variance trend line — see exactly which months and carriers are costing you the most.</div>
+        <span class="feature-badge">Pro</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◎</div>
+        <div class="feature-title">Carrier scorecards</div>
+        <div class="feature-desc">Billing accuracy ratings (Excellent / Good / Fair / Poor) per carrier built from your real run history. See which carrier overbills you most.</div>
+        <span class="feature-badge">Pro</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📅</div>
+        <div class="feature-title">Duplicate invoice detection</div>
+        <div class="feature-desc">Upload the same billing period twice? PostageSync detects overlapping date ranges and warns you before saving — keeping your history clean.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">◷</div>
+        <div class="feature-title">Full reconciliation history</div>
+        <div class="feature-desc">Every run saved to your account. Compare results month over month, re-download past reports, and track how much money you've recovered over time.</div>
+        <span class="feature-badge">Pro — unlimited</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <div class="feature-title">Adjustment tips: stop it happening again</div>
+        <div class="feature-desc">Every carrier adjustment comes with a plain-English explanation of why it probably happened (residential, address correction, dimensional weight, oversize and more) and what your counter staff can do differently next time. Turns every bill into a training session.</div>
+        <span class="feature-badge">Pro</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔔</div>
+        <div class="feature-title">Tracking-number watchlist</div>
+        <div class="feature-desc">Printed a return label for an envelope? Add its tracking number and PostageSync alerts you when it shows up on a carrier bill, so you can recover the difference and fee from the customer.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔎</div>
+        <div class="feature-title">Results you can read in seconds</div>
+        <div class="feature-desc">A plain-English summary of what was found, clickable cards that filter the table, search by tracking number, sort by biggest variance, and a clear explanation whenever charges are missing from your software export.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <div class="feature-title">Your data stays private</div>
+        <div class="feature-desc">Each account is completely isolated. Your reconciliation data, dispute history, and carrier rates are never visible to other users — ever.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCREENSHOTS -->
+<section id="screenshots" style="background:var(--dark2)">
+  <div class="container">
+    <div class="section-eyebrow">See it in action</div>
+    <h2 class="section-title">Built for the way PMC<br>owners actually work.</h2>
+    <p class="section-desc" style="margin-bottom:2.5rem">No complicated setup. No IT department required. Upload your files, confirm your columns, and PostageSync does the rest.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:2rem">
+      <!-- Results table -->
+      <div class="screenshot-wrap">
+        <div class="screen-bar">
+          <div class="app-dot" style="background:#c96b5a"></div>
+          <div class="app-dot" style="background:#c9a84c"></div>
+          <div class="app-dot" style="background:#7aad6b"></div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);margin-left:.5rem">Reconciliation results</span>
+        </div>
+        <div class="screen-content">
+          <div style="display:flex;gap:.4rem;margin-bottom:.75rem;flex-wrap:wrap">
+            <span style="padding:3px 10px;border-radius:20px;font-size:10px;border:1px solid var(--gold);color:var(--gold);font-family:'IBM Plex Mono',monospace">All</span>
+            <span style="padding:3px 10px;border-radius:20px;font-size:10px;border:1px solid var(--border);color:var(--text3);font-family:'IBM Plex Mono',monospace">Overcharge</span>
+            <span style="padding:3px 10px;border-radius:20px;font-size:10px;border:1px solid var(--border);color:var(--text3);font-family:'IBM Plex Mono',monospace">Missing</span>
+          </div>
+          <div class="app-table-header" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr">
+            <span>TRACKING #</span><span>CARRIER</span><span>BILLED</span><span>QUOTED</span><span>VARIANCE</span><span>STATUS</span>
+          </div>
+          <div class="app-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr">
+            <span style="font-size:9px">1Z999AA10123456784</span><span><span class="carrier-tag ct-ups">UPS</span></span><span>$14.82</span><span>$12.50</span><span style="color:#c96b5a">+$2.32</span><span><span class="pill pill-over">Overcharge</span></span>
+          </div>
+          <div class="app-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr">
+            <span style="font-size:9px">794644792798</span><span><span class="carrier-tag ct-fedex">FedEx</span></span><span>$8.45</span><span>$8.45</span><span style="color:var(--text3)">$0.00</span><span><span class="pill pill-ok">Match OK</span></span>
+          </div>
+          <div class="app-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr">
+            <span style="font-size:9px">1234567890</span><span><span class="carrier-tag ct-ups">UPS</span></span><span>$22.10</span><span>$18.75</span><span style="color:#c96b5a">+$3.35</span><span><span class="pill pill-over">Overcharge</span></span>
+          </div>
+          <div class="app-row" style="grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr">
+            <span style="font-size:9px">9400111899223397</span><span><span class="carrier-tag ct-usps">USPS</span></span><span>$6.20</span><span>—</span><span style="color:var(--text3)">—</span><span><span class="pill pill-missing">Adjustment</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dispute letter -->
+      <div class="screenshot-wrap">
+        <div class="screen-bar">
+          <div class="app-dot" style="background:#c96b5a"></div>
+          <div class="app-dot" style="background:#c9a84c"></div>
+          <div class="app-dot" style="background:#7aad6b"></div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);margin-left:.5rem">Dispute letter — UPS</span>
+        </div>
+        <div class="screen-content">
+          <div class="dispute-preview"><span class="dispute-highlight">Main Street Postal & Shipping</span>
+June 3, 2026
+
+<span class="dispute-highlight">UPS Billing Department
+Re: Billing Discrepancy Dispute</span>
+
+To Whom It May Concern,
+
+I am writing to formally dispute billing
+discrepancies on my recent UPS invoice.
+After reconciling against our shipping
+software, the following shipments were
+billed above our contracted rate:
+
+  • <span class="dispute-highlight">1Z999AA10123456784</span>
+    Billed: $14.82 | Quoted: $12.50
+    Difference: <span style="color:#c96b5a">$2.32</span>
+
+  • <span class="dispute-highlight">1234567890</span>
+    Billed: $22.10 | Quoted: $18.75
+    Difference: <span style="color:#c96b5a">$3.35</span>
+
+Total disputed: <span class="dispute-highlight">$5.67</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Second row — scorecards + spend chart -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+      <!-- Carrier scorecards -->
+      <div class="screenshot-wrap">
+        <div class="screen-bar">
+          <div class="app-dot" style="background:#c96b5a"></div>
+          <div class="app-dot" style="background:#c9a84c"></div>
+          <div class="app-dot" style="background:#7aad6b"></div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);margin-left:.5rem">Carrier scorecards</span>
+        </div>
+        <div class="screen-content">
+          <div class="sc-preview-grid">
+            <div class="sc-preview-card">
+              <div class="sc-preview-carrier">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#c9a84c">UPS</span>
+                <span class="sc-preview-badge" style="background:rgba(122,173,107,.15);color:#7aad6b">Excellent</span>
+              </div>
+              <div class="sc-preview-acc" style="color:#7aad6b">94.2%</div>
+              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:94%;background:#7aad6b"></div></div>
+              <div class="sc-preview-detail">312 shipments · 18 overcharges</div>
+            </div>
+            <div class="sc-preview-card">
+              <div class="sc-preview-carrier">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#9a86c4">FedEx</span>
+                <span class="sc-preview-badge" style="background:rgba(201,168,76,.15);color:#c9a84c">Good</span>
+              </div>
+              <div class="sc-preview-acc" style="color:#c9a84c">87.5%</div>
+              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:87%;background:#c9a84c"></div></div>
+              <div class="sc-preview-detail">198 shipments · 24 overcharges</div>
+            </div>
+            <div class="sc-preview-card">
+              <div class="sc-preview-carrier">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#e8c96b">DHL</span>
+                <span class="sc-preview-badge" style="background:rgba(201,107,90,.15);color:#c96b5a">Fair</span>
+              </div>
+              <div class="sc-preview-acc" style="color:#c96b5a">78.3%</div>
+              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:78%;background:#c96b5a"></div></div>
+              <div class="sc-preview-detail">84 shipments · 18 overcharges</div>
+            </div>
+            <div class="sc-preview-card">
+              <div class="sc-preview-carrier">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:#7aad6b">USPS</span>
+                <span class="sc-preview-badge" style="background:rgba(122,173,107,.15);color:#7aad6b">Excellent</span>
+              </div>
+              <div class="sc-preview-acc" style="color:#7aad6b">98.1%</div>
+              <div class="sc-preview-bar"><div class="sc-preview-fill" style="width:98%;background:#7aad6b"></div></div>
+              <div class="sc-preview-detail">253 shipments · 5 overcharges</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spend dashboard -->
+      <div class="screenshot-wrap">
+        <div class="screen-bar">
+          <div class="app-dot" style="background:#c96b5a"></div>
+          <div class="app-dot" style="background:#c9a84c"></div>
+          <div class="app-dot" style="background:#7aad6b"></div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);margin-left:.5rem">Spend dashboard — last 12 months</span>
+        </div>
+        <div class="screen-content">
+          <!-- Mini stat cards -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1rem">
+            <div style="background:#1e1a17;border:1px solid var(--border);border-radius:6px;padding:.5rem;text-align:center">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#af9a70">24</div>
+              <div style="font-size:9px;color:var(--text3)">TOTAL RUNS</div>
+            </div>
+            <div style="background:#1e1a17;border:1px solid var(--border);border-radius:6px;padding:.5rem;text-align:center">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#7aad6b">91.4%</div>
+              <div style="font-size:9px;color:var(--text3)">MATCH RATE</div>
+            </div>
+            <div style="background:#1e1a17;border:1px solid var(--border);border-radius:6px;padding:.5rem;text-align:center">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:#7aad6b">$842</div>
+              <div style="font-size:9px;color:var(--text3)">RECOVERED</div>
+            </div>
+          </div>
+          <!-- Mini bar chart -->
+          <div style="height:100px;display:flex;align-items:flex-end;gap:4px;padding:0 .25rem;border-bottom:1px solid var(--border);margin-bottom:.5rem">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%">
+              <div style="flex:1;display:flex;align-items:flex-end;width:100%">
+                <div style="width:100%;background:#3b82f6;border-radius:2px 2px 0 0;height:55%"></div>
+              </div>
+              <span style="font-size:8px;color:var(--text3)">Jul</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%">
+              <div style="flex:1;display:flex;align-items:flex-end;width:100%">
+                <div style="width:100%;background:#3b82f6;border-radius:2px 2px 0 0;height:70%"></div>
+              </div>
+              <span style="font-size:8px;color:var(--text3)">Aug</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%">
+              <div style="flex:1;display:flex;align-items:flex-end;width:100%">
+                <div style="width:100%;background:#3b82f6;border-radius:2px 2px 0 0;height:60%"></div>
+              </div>
+              <span style="font-size:8px;color:var(--text3)">Sep</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%">
+              <div style="flex:1;display:flex;align-items:flex-end;width:100%">
+                <div style="width:100%;background:#3b82f6;border-radius:2px 2px 0 0;height:80%"></div>
+              </div>
+              <span style="font-size:8px;color:var(--text3)">Oct</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%">
+              <div style="flex:1;display:flex;align-items:flex-end;width:100%">
+                <div style="width:100%;background:#3b82f6;border-radius:2px 2px 0 0;height:65%"></div>
+              </div>
+              <span style="font-size:8px;color:var(--text3)">Nov</span>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%">
+              <div style="flex:1;display:flex;align-items:flex-end;width:100%">
+                <div style="width:100%;background:#af9a70;border-radius:2px 2px 0 0;height:90%"></div>
+              </div>
+              <span style="font-size:8px;color:var(--gold)">Jun</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem">
+            <span style="font-size:10px;color:var(--text3);display:flex;align-items:center;gap:4px"><span style="width:10px;height:8px;background:#3b82f6;border-radius:1px;display:inline-block"></span>Billed</span>
+            <span style="font-size:10px;color:var(--text3);display:flex;align-items:center;gap:4px"><span style="width:10px;height:2px;background:#c9a84c;display:inline-block"></span>Quoted</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING (MIDDLE) -->
+<section id="pricing" style="background:var(--dark2)">
+  <div class="container" style="text-align:center">
+    <div class="section-eyebrow" style="justify-content:center">Pricing</div>
+    <h2 class="section-title">Simple, transparent pricing.<br>Cancel anytime.</h2>
+    <p class="section-desc" style="margin:0 auto 0">Most stores recover more than their subscription cost in their very first reconciliation run.</p>
+
+    <div class="pricing-grid">
+      <!-- Basic -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Basic</div>
+        <div class="pricing-price">$19</div>
+        <div class="pricing-period">per month · cancel anytime</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Reconcile 1 carrier per run</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>PostalMate & ShipRite support</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Smart column mapping (saved)</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Overcharge & missing detection</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Duplicate invoice detection</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Results summary, filters & search</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Tracking-number watchlist alerts</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>CSV export</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>10 saved reconciliation runs</div>
+        <div class="pricing-feature"><span class="pf-x">✕</span><span style="color:var(--text3)">All 4 carriers per run</span></div>
+        <div class="pricing-feature"><span class="pf-x">✕</span><span style="color:var(--text3)">Dispute letter generator</span></div>
+        <div class="pricing-feature"><span class="pf-x">✕</span><span style="color:var(--text3)">Spend dashboard & charts</span></div>
+        <div class="pricing-feature"><span class="pf-x">✕</span><span style="color:var(--text3)">Carrier scorecards</span></div>
+        <div class="pricing-feature"><span class="pf-x">✕</span><span style="color:var(--text3)">Adjustment tips</span></div>
+        <a href="/pricing/" data-plan="basic" class="pricing-cta">Get Basic →</a>
+      </div>
+
+      <!-- Pro -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most popular</div>
+        <div class="pricing-tier" style="color:var(--gold)">Pro</div>
+        <div class="pricing-price" style="color:var(--gold)">$49</div>
+        <div class="pricing-period">per month · cancel anytime</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feature"><span class="pf-check">✓</span><strong>All 4 carriers per run</strong></div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>PostalMate & ShipRite support</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Smart column mapping (saved)</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Overcharge & missing detection</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Duplicate invoice detection</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Results summary, filters & search</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Tracking-number watchlist alerts</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>CSV & PDF export</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span><strong>Unlimited reconciliation history</strong></div>
+        <div class="pricing-feature"><span class="pf-check">✓</span><strong>One-click dispute letter generator</strong></div>
+        <div class="pricing-feature"><span class="pf-check">✓</span><strong>Dispute tracker + credit logging</strong></div>
+        <div class="pricing-feature"><span class="pf-check">✓</span><strong>Monthly spend dashboard & charts</strong></div>
+        <div class="pricing-feature"><span class="pf-check">✓</span><strong>Carrier scorecards with ratings</strong></div>
+        <div class="pricing-feature"><span class="pf-check">✓</span><strong>Adjustment tips: why it happened & how to avoid it</strong></div>
+        <div class="pricing-feature"><span class="pf-check">✓</span><strong>All future updates — free forever</strong></div>
+        <a href="/pricing/" data-plan="pro" class="pricing-cta pricing-cta-primary">Get Pro →</a>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text3);margin-top:1.5rem;font-family:'IBM Plex Mono',monospace">Ship Utah Consulting members get Pro access free · <a href="https://app.postagesync.com" style="color:var(--gold);text-decoration:none">Already a member? Sign in →</a></p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="container">
+    <div class="section-eyebrow" style="justify-content:center">Why it matters</div>
+    <div class="testimonial-quote">"Private mail center owners are leaving real money on the table every single month. PostageSync was built to give it back to them — automatically."</div>
+    <div class="testimonial-author">— Ship Utah Consulting</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="section-title">Common questions.</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">Does it work with my carrier invoice format?</div>
+        <div class="faq-a">Yes. PostageSync uses a smart column mapping system — you select which column is the tracking number and which is the charge amount the first time you upload. Those settings are saved permanently. If a carrier changes their format, just re-map once and you're set.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Does it work with both PostalMate and ShipRite?</div>
+        <div class="faq-a">Yes. Both are fully supported. Export your quote data from either platform as an Excel file and upload it — PostageSync handles the rest.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if I accidentally upload the same invoice twice?</div>
+        <div class="faq-a">PostageSync detects overlapping invoice date ranges and warns you before saving — so you don't end up with duplicate data inflating your dashboard totals. You can still proceed if you choose, or delete the duplicate from your history.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can other members see my data?</div>
+        <div class="faq-a">Never. Every account is completely isolated. Your reconciliation history, carrier rates, and dispute data are private to your login only.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do the dispute letters actually work?</div>
+        <div class="faq-a">Dispute letters are formal written requests for billing credits — carriers are required to review and respond. PostageSync generates properly formatted letters with all the shipment details carriers need to process a dispute. Results depend on the carrier and the nature of the discrepancy, but having a clear, documented dispute significantly improves your chances of getting a credit.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's included in future updates?</div>
+        <div class="faq-a">Pro subscribers get every new feature we release at no additional cost — including industry rate benchmarking, billing anomaly alerts, and multi-location support that are currently in development. Basic subscribers can upgrade to Pro at any time to access new features.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">I'm a Ship Utah Consulting member — do I pay?</div>
+        <div class="faq-a">No. Existing Ship Utah Consulting members get full Pro access to PostageSync at no extra cost as a membership perk. Sign in with your member email to get started.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA BANNER (BOTTOM) -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Start recovering your <em>money</em> today.</h2>
+    <p>Most stores find overcharges in their very first run. It takes less than five minutes.</p>
+    <div class="pricing-grid" style="margin-top:0;margin-bottom:2rem">
+      <div class="pricing-card" style="text-align:left">
+        <div class="pricing-tier">Basic</div>
+        <div class="pricing-price">$19</div>
+        <div class="pricing-period">per month</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>1 carrier per run</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>PostalMate & ShipRite</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>10 saved runs</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>CSV export</div>
+        <a href="/pricing/" data-plan="basic" class="pricing-cta">Get Basic →</a>
+      </div>
+      <div class="pricing-card featured" style="text-align:left">
+        <div class="pricing-badge">Best value</div>
+        <div class="pricing-tier" style="color:var(--gold)">Pro</div>
+        <div class="pricing-price" style="color:var(--gold)">$49</div>
+        <div class="pricing-period">per month</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>All 4 carriers per run</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Dispute letters + tracker</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Spend charts + scorecards</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>Adjustment tips + watchlist alerts</div>
+        <div class="pricing-feature"><span class="pf-check">✓</span>All future updates free</div>
+        <a href="/pricing/" data-plan="pro" class="pricing-cta pricing-cta-primary">Get Pro →</a>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace">No contracts · Cancel anytime · Ship Utah Consulting members get Pro free</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Ship Utah Consulting · <a href="https://postagesync.com" style="color:var(--gold);text-decoration:none">PostageSync</a> · <a href="https://app.postagesync.com" style="color:var(--gold);text-decoration:none">Sign in</a> · <a data-portal hidden href="#" style="color:var(--gold);text-decoration:none">Manage subscription</a></p>
+</footer>
+
+<script>document.querySelectorAll("[data-plan]").forEach(function(a){var u=window.PS_LINKS&&PS_LINKS[a.dataset.plan];if(u)a.href=u;});document.querySelectorAll("[data-portal]").forEach(function(a){var u=window.PS_LINKS&&PS_LINKS.portal;if(u){a.href=u;a.hidden=false;}});</script>
+</body>
+</html>
